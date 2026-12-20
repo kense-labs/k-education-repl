@@ -1,7 +1,7 @@
 namespace education_repl;
 
 import std;
-import .internal.core;
+import .internal.education_repl_core;
 
 struct ReplSession {
     eval_count: i64 = 0,
@@ -22,7 +22,7 @@ fn repl_diagnostic(rc: i64) -> const u8[:] {
 
 fn evaluate(sess: ReplSession&, lhs: i64, op: i64, rhs: i64) -> EvalResult {
     // op: 1=add, 2=sub, 3=mul, 4=div
-    if !core::valid_op(op) {
+    if !education_repl_core::valid_op(op) {
         return EvalResult { ok: false, rc: 1, value: sess.last_value };
     }
     if op == 4 && rhs == 0 {

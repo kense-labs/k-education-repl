@@ -1,4 +1,4 @@
-namespace core;
+namespace education_repl_core;
 
 import std;
 
