@@ -14,13 +14,13 @@ struct EvalResult {
     value: i64  = 0,
 }
 
-fn repl_diagnostic(rc: i64) -> const u8[:] {
+inline fn repl_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unknown_repl_operator"; }
     return "division_by_zero_in_repl";
 }
 
-fn evaluate(sess: ReplSession&, lhs: i64, op: i64, rhs: i64) -> EvalResult {
+inline fn evaluate(sess: ReplSession&, lhs: i64, op: i64, rhs: i64) -> EvalResult {
     // op: 1=add, 2=sub, 3=mul, 4=div
     if !education_repl_core::valid_op(op) {
         return EvalResult { ok: false, rc: 1, value: sess.last_value };
